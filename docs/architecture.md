@@ -4,9 +4,14 @@
 
 A arquitetura desse projeto portfolio é simples, foi feito em Html, CSS e JavaScript, dado o objetivo de hospedá-lo em uma plataforma gratuita, como o GitHub Pages. 
 
-Para auxiliar na estilização, foi utilizado o framework Bootstrap, e para os ícones, foi utilizado o Font Awesome. Além disso, foram utilizadas fontes do Google Fonts para melhorar a tipografia do projeto.
+O site é uma página só, sem framework e sem etapa de build:
 
-A estrutura do projeto é modular, com cada seção do portfolio sendo representada por um arquivo HTML separado. Para facilitar a manutenção e adição de novas seções posteriormente.
+- `index.html`: o conteúdo de todas as seções.
+- `style.css`: cores e medidas em variáveis no `:root`, e o layout com grid e flex.
+- `script.js`: a troca de telas do LabStocker (lista `TELAS`) e os efeitos. Quem desliga animações no sistema vê a página parada.
+- `assets/`: imagens e currículo.
+
+A fonte (Familjen Grotesk) vem do Google Fonts.
 
 # Ferramentas utilizadas
 
@@ -24,6 +29,4 @@ Utilizado para hospedar o projeto e gerenciar o controle de versão.
 - HTML5
 - CSS3
 - JavaScript
-- Bootstrap 
-- Font Awesome
 - Google Fonts

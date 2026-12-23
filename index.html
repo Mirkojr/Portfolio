@@ -2,55 +2,163 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Marcos Antônio | Desenvolvedor Full Stack</title>
-
     <meta name="description"
-        content="Portfólio de Marcos Antônio, Desenvolvedor Full Stack e estudante de Ciência da Computação pela UFC.">
+        content="Portfólio de Marcos Antônio, desenvolvedor full stack e estudante de Ciência da Computação na UFC, em Fortaleza.">
+    <meta property="og:title" content="Marcos Antônio | Desenvolvedor Full Stack">
+    <meta property="og:description" content="Construo sistemas web do banco de dados à tela.">
+    <meta property="og:image" content="https://mirkojr.github.io/Portfolio/assets/labstocker/painel.webp">
+    <meta property="og:url" content="https://mirkojr.github.io/Portfolio/">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Font Awesome -->
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- CSS -->
+        href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
+    <header class="topo limite">
+        <strong>Marcos Antônio</strong>
+        <nav aria-label="Seções da página">
+            <a href="#labstocker">LabStocker</a>
+            <a href="#projetos">Outros projetos</a>
+            <a href="#experiencia">Experiência</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
 
-    <!-- Divs containers onde os arquivos HTML serão injetados -->
-    <div id="navbar-container"></div>
-    <div id="hero-container"></div>
-    <div id="sobre-container"></div>
-    <div id="experiencia-container"></div>
-    <div id="tecnologias-container"></div>
-    <div id="projetos-container"></div>
-    <div id="contato-container"></div>
-    <div id="footer-container"></div>
+    <main>
+        <section class="abertura limite duas-colunas">
+            <h1>Construo sistemas web do banco de dados à tela</h1>
+            <div class="apresentacao">
+                <p>Sou estudante de Ciência da Computação na UFC, em Fortaleza. Procuro estágio ou vaga júnior,
+                    presencial aqui ou remota.</p>
+                <div class="acoes">
+                    <a class="botao botao-cheio" href="mailto:marcos.alencar.dev@gmail.com">Falar comigo</a>
+                    <a class="botao" href="assets/curriculo.pdf">Abrir currículo</a>
+                </div>
+            </div>
+        </section>
 
-    <!-- Bootstrap JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+        <section id="labstocker" class="labstocker">
+            <div class="fita" aria-hidden="true"></div>
+            <div class="limite">
+                <div class="duas-colunas">
+                    <h2>LabStocker</h2>
+                    <p class="resumo">Sistema que controla reagentes, estoque e resíduos dos laboratórios da UFC. Fui o
+                        principal desenvolvedor, na bolsa de inovação de 2026.</p>
+                </div>
+                <!-- Os botões e as telas vêm da lista TELAS, no script.js -->
+                <div class="abas" role="group" aria-label="Escolher a tela"></div>
+                <p class="legenda" aria-live="polite"></p>
+            </div>
+            <div class="palco limite">
+                <div class="monitor"></div>
+                <div class="celular"></div>
+            </div>
+        </section>
 
-    <!-- Carregar as configs -->
-    <script src="config.js"></script>
-    
-    <!-- Script para carregar as seções -->
+        <section class="caso limite">
+            <div>
+                <h3>O problema</h3>
+                <p>Um laboratório precisa saber o que tem, onde está guardado, quando vence e quem usou. E precisa
+                    conseguir pedir a outro laboratório o que está faltando.</p>
+            </div>
+            <div>
+                <h3>O que eu fiz</h3>
+                <p>Modelei o banco em PostgreSQL, com permissões por papel e auditoria, e construí as telas em
+                    JavaScript. Redesenhei o estoque depois de um estudo de usabilidade e criei relatórios em Excel.</p>
+            </div>
+            <div>
+                <h3>Como garanto que funciona</h3>
+                <p>São mais de 50 arquivos de teste no banco e mais de 300 testes no front-end, além de testes de ponta
+                    a ponta no navegador. Tudo roda no GitHub Actions.</p>
+            </div>
+        </section>
+
+        <section id="projetos" class="projetos">
+            <div class="limite">
+                <h2>Outros projetos</h2>
+
+                <article class="projeto">
+                    <img class="abre carta" src="assets/smash-or-pass.png" alt="Tela de entrada do Smash or Pass">
+                    <div>
+                        <h3>Smash or Pass</h3>
+                        <p>App de receitas feito em equipe. Fiz a maior parte do front-end em Next.js, React e
+                            TypeScript, ligado à API do time em Node.js, Express e Prisma.</p>
+                        <p class="links">
+                            <a href="https://github.com/ArthurViniNunes/smash-or-pass">Ver o código do Smash or Pass</a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="projeto">
+                    <img class="abre" src="assets/alocacao-memoria.png"
+                        alt="Simulação de alocação de memória passo a passo">
+                    <div>
+                        <h3>Simulador de Alocação de Memória</h3>
+                        <p>Mostra, passo a passo, como o sistema operacional reserva, libera e compacta memória. Feito em
+                            Python para a disciplina de Sistemas Operacionais.</p>
+                        <p class="links">
+                            <a href="https://alocacao-de-memoria-so.vercel.app">Testar no navegador</a>
+                            <a href="https://github.com/Mirkojr/Alocacao-de-memoria-SO">Ver o código do simulador</a>
+                        </p>
+                        <div class="memoria" aria-hidden="true">
+                            <span style="--de: 0%; --para: 0%; --tam: 18%; --cor: #5b93e6"></span>
+                            <span style="--de: 28%; --para: 18%; --tam: 24%; --cor: #6fdc53"></span>
+                            <span style="--de: 66%; --para: 42%; --tam: 12%; --cor: #9d8cf0"></span>
+                            <span style="--de: 86%; --para: 54%; --tam: 14%; --cor: #f0a24a"></span>
+                        </div>
+                        <div class="memoria-acao">
+                            <button class="botao" id="compactar" type="button">Compactar memória</button>
+                            <span id="memoria-estado" aria-live="polite">32 bytes livres em 3 buracos</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="experiencia" class="experiencia limite duas-colunas">
+            <div>
+                <h2>Experiência</h2>
+                <h3>Bolsista de inovação, desenvolvedor full stack</h3>
+                <p>Universidade Federal do Ceará, 2026</p>
+                <h3>Instrutor de programação e robótica</h3>
+                <p>Ctrl + Play, para crianças e adolescentes, 2025</p>
+                <h3>Ciência da Computação</h3>
+                <p>UFC, conclusão prevista em 2027.1</p>
+            </div>
+            <div>
+                <h2>Com o que trabalho</h2>
+                <h3>Na tela</h3>
+                <p>React, Next.js, TypeScript, JavaScript, HTML, CSS e Tailwind</p>
+                <h3>No servidor e no banco</h3>
+                <p>Node.js, Express, Prisma, PostgreSQL e Supabase</p>
+                <h3>No dia a dia</h3>
+                <p>Git, GitHub Actions, Docker, Vitest e Playwright</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato" class="contato">
+        <div class="limite">
+            <div>
+                <h2>Tem uma vaga? Me escreva.</h2>
+                <a class="email" href="mailto:marcos.alencar.dev@gmail.com">marcos.alencar.dev@gmail.com</a>
+                <div class="acoes">
+                    <button class="botao botao-escuro" id="copiar" type="button" aria-live="polite">Copiar e-mail</button>
+                    <a href="https://github.com/Mirkojr">GitHub</a>
+                    <a href="https://www.linkedin.com/in/marcos-antônio-67496139b/">LinkedIn</a>
+                </div>
+            </div>
+            <img src="assets/foto.jpg" alt="Marcos trabalhando no notebook">
+        </div>
+    </footer>
+
     <script src="script.js"></script>
-    
 </body>
 
 </html>
