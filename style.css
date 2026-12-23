@@ -81,3 +81,10 @@
     border-radius: 50%;
     padding: 18px;
 }
+
+/* Prints do LabStocker: mostra a tela inteira, sem cortar */
+#labstockerCarousel .carousel-item img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-position: top;
+}
