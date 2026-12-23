@@ -8,19 +8,17 @@ const CONFIG = Object.freeze({
     LINKS: {
         GITHUB: "https://github.com/Mirkojr",
         LINKEDIN: "https://www.linkedin.com/in/marcos-antônio-67496139b/",
-        EMAIL: "mailto:footsbest@alu.ufc.br",
+        EMAIL: "mailto:marcos.alencar.dev@gmail.com",
         CURRICULO: "assets/curriculo.pdf" 
     },
 
     PROJETOS: {
-        BOLAO: {
-            GITHUB_FRONT: "https://github.com/Mirkojr/bolao-frontend",
-            GITHUB_BACK: "https://github.com/Mirkojr/bolao-backend-api",
-            DEMO: "https://bolao-frontend-five.vercel.app"
+        SMASH: {
+            GITHUB: "https://github.com/ArthurViniNunes/smash-or-pass"
         },
-        REAGENTES: {
-            GITHUB: "https://github.com/Mirkojr/LabStocker-Bolsa",
-            DEMO: "https://lab-stocker-bolsa.vercel.app"
+        ALOCACAO: {
+            GITHUB: "https://github.com/Mirkojr/Alocacao-de-memoria-SO",
+            DEMO: "https://alocacao-de-memoria-so.vercel.app"
         }
     }
 });

@@ -21,17 +21,13 @@ function aplicarConfiguracoes(){
     document.querySelectorAll('.link-email').forEach(el => el.href = CONFIG.LINKS.EMAIL);
     document.querySelectorAll('.link-curriculo').forEach(el => el.href = CONFIG.LINKS.CURRICULO);
     
-    const btnBolaoGithubFront = document.getElementById('bolao-link-github-front');
-    const btnBolaoGithubBack = document.getElementById('bolao-link-github-back');
-    const btnBolaoDemo = document.getElementById('bolao-link-demo');
-    if(btnBolaoGithubFront) btnBolaoGithubFront.href = CONFIG.PROJETOS.BOLAO.GITHUB_FRONT;
-    if(btnBolaoGithubBack) btnBolaoGithubBack.href = CONFIG.PROJETOS.BOLAO.GITHUB_BACK;
-    if(btnBolaoDemo) btnBolaoDemo.href = CONFIG.PROJETOS.BOLAO.DEMO;
+    const btnSmashGithub = document.getElementById('smash-link-github');
+    if(btnSmashGithub) btnSmashGithub.href = CONFIG.PROJETOS.SMASH.GITHUB;
 
-    const btnReagentesGithub = document.getElementById('reagentes-link-github');
-    const btnReagentesDemo = document.getElementById('reagentes-link-demo');
-    if(btnReagentesGithub) btnReagentesGithub.href = CONFIG.PROJETOS.REAGENTES.GITHUB;
-    if(btnReagentesDemo) btnReagentesDemo.href = CONFIG.PROJETOS.REAGENTES.DEMO;
+    const btnAlocacaoGithub = document.getElementById('alocacao-link-github');
+    const btnAlocacaoDemo = document.getElementById('alocacao-link-demo');
+    if(btnAlocacaoGithub) btnAlocacaoGithub.href = CONFIG.PROJETOS.ALOCACAO.GITHUB;
+    if(btnAlocacaoDemo) btnAlocacaoDemo.href = CONFIG.PROJETOS.ALOCACAO.DEMO;
 };
 
 // Carrega todos os componentes quando o DOM estiver pronto

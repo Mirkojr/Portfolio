@@ -16,6 +16,8 @@
     --tailwind-color: #06b6d4;
     --godot-color: #478cbf;
     --arduino-color: #00979d;
+    --nextjs-color: #000000;
+    --python-color: #3776ab;
 }
 
 .bg-react { background-color: var(--react-color); color: #1a1a1a; }
@@ -33,6 +35,8 @@
 .bg-typescript { background-color: var(--typescript-color); color: #ffffff; }
 .bg-tailwind { background-color: var(--tailwind-color); color: #ffffff; }
 .bg-godot { background-color: var(--godot-color); color: #ffffff; }
+.bg-nextjs { background-color: var(--nextjs-color); color: #ffffff; }
+.bg-python { background-color: var(--python-color); color: #ffffff; }
 .bg-arduino { background-color: var(--arduino-color); color: #ffffff;}
 
 .tech-card .fa-html5 { color: var(--html-color); }
@@ -56,6 +60,12 @@
     font-size: 3rem; 
     margin-bottom: 10px; 
     display: inline-block;
+}
+
+.project-card .card-img-top {
+    height: 210px;
+    object-fit: cover;
+    object-position: top;
 }
 
 .carousel-item img {
