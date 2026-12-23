@@ -66,20 +66,40 @@ function montarLabstocker() {
     secao.addEventListener("pointerleave", () => mover(0, 0));
 }
 
-// As imagens se abrem e o celular sobe quando aparecem na tela pela primeira vez.
-function animarAoAparecer() {
+// Cada parte aparece quando a rolagem chega nela, uma vez só.
+const ENTRADAS = {
+    ".surge": [{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }],
+    ".abre": [{ clipPath: "inset(0 0 99% 0)" }, { clipPath: "inset(0)" }],
+    ".celular": [{ transform: "translateY(45%)" }, { transform: "none" }],
+};
+
+function animarAoRolar() {
     if (semMovimento.matches || !("IntersectionObserver" in window)) return;
+    const animacoes = new Map();
+
+    // Quem entra na tela junto aparece em sequência, com um pequeno atraso entre um e outro.
     const observador = new IntersectionObserver((itens) => {
-        for (const { isIntersecting, target } of itens) {
-            if (!isIntersecting) continue;
+        itens.filter((item) => item.isIntersecting).forEach(({ target }, ordem) => {
             observador.unobserve(target);
-            const quadros = target.matches(".celular")
-                ? [{ transform: "translateY(45%)" }, { transform: "none" }]
-                : [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }];
-            target.animate(quadros, { duration: 800, easing: "cubic-bezier(.2, .8, .3, 1)" });
+            setTimeout(() => animacoes.get(target).play(), ordem * 110);
+        });
+    }, { rootMargin: "0px 0px -12% 0px" });
+
+    for (const [seletor, quadros] of Object.entries(ENTRADAS)) {
+        for (const elemento of document.querySelectorAll(seletor)) {
+            // O que já está na tela ao abrir (ou ficou para cima) não se esconde.
+            if (elemento.getBoundingClientRect().top < window.innerHeight) continue;
+            const animacao = elemento.animate(quadros, { duration: 700, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "backwards" });
+            animacao.pause();
+            animacoes.set(elemento, animacao);
+            observador.observe(elemento);
         }
-    });
-    document.querySelectorAll(".abre, .celular").forEach((el) => observador.observe(el));
+    }
+
+    // Quem navega pelo teclado ou imprime a página vê tudo.
+    const mostrarTudo = (dentro) => animacoes.forEach((animacao, el) => { if (!dentro || el.contains(dentro)) animacao.finish(); });
+    document.addEventListener("focusin", (e) => mostrarTudo(e.target));
+    window.addEventListener("beforeprint", () => mostrarTudo());
 }
 
 function ligarMemoria() {
@@ -107,6 +127,6 @@ function ligarCopia() {
 }
 
 montarLabstocker();
-animarAoAparecer();
+animarAoRolar();
 ligarMemoria();
 ligarCopia();
